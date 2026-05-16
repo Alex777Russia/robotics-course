@@ -9,17 +9,20 @@ from pathlib import Path
 import json
 import numpy as np
 import sympy
+import sys
 import pytest
 import torch
 import pytorch_kinematics as pk
 from pytorch_kinematics.transforms import rotation_conversions
 
+_hw = Path(__file__).resolve().parent.parent
+if str(_hw) not in sys.path:
+    sys.path.insert(0, str(_hw))
+
 from solutions.so101_ik import analytical_ik_so101_downturned as analytical_solution
 from solutions.so101_ik import numerical_ik_so101_downturned as numerical_solution
 from solutions.so101_ik import so101_downturned_ik_symbolic as analytical_solution_formulas
 
-
-_hw = Path(__file__).resolve().parent.parent
 
 URDF_PATH = _hw / "assets" / "so101" / "robot.urdf"
 
